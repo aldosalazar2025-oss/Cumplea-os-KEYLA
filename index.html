@@ -1,84 +1,69 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-	<link rel="shortcut icon" type="image/png" href="favicon.png" />
-
-	<title>Sorpresa de cumpleaños 🎂</title>
-
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
-		rel="stylesheet">
-
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-	<link rel="stylesheet" href="style.css">
-
-	<script src="script.js"></script>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <link rel="shortcut icon" type="image/png" href="favicon.png">
+  <title>Una noche especial para KEYLA ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
-
 <body>
-	<!-- BACKGROUND BLOBS -->
-	<div class="blob blob1"></div>
-	<div class="blob blob2"></div>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="stars" aria-hidden="true"></div>
 
-	<!-- INTRO -->
-	<section id="intro" class="intro">
-		<div class="intro-card">
+  <main>
+    <section id="intro" class="intro">
+      <div class="intro-card">
+        <div class="eyebrow"><span></span> UNA CELEBRACIÓN PARA ALGUIEN INOLVIDABLE <span></span></div>
+        <div class="ornament">✦</div>
+        <p class="intro-kicker">Esta noche es para ti</p>
+        <h1>Feliz cumpleaños,<br><span>KEYLA</span></h1>
+        <div class="gold-line"></div>
+        <p class="intro-copy">Preparé algo especial para ti, hermana. Porque hay personas que merecen que el mundo se detenga un momento para celebrarlas.</p>
+        <p class="signature">Con cariño, tu hermano</p>
+        <button id="startBtn" class="gold-button">Descubrir mi sorpresa <span>✧</span></button>
+        <p class="small-note">Sube un poquito el volumen para vivir la experiencia completa</p>
+      </div>
+    </section>
 
-			<div class="badge">
-				✨ Experiencia de cumpleaños ✨
-			</div>
+    <section id="story" class="story" aria-live="polite">
+      <div class="chapter-label" id="chapterLabel">UNAS PALABRAS PARA TI</div>
+      <div class="scene-wrap">
+        <div class="scene-ornament">✦</div>
+        <div id="scene" class="scene"></div>
+        <div class="scene-progress"><span id="progressBar"></span></div>
+        <button id="nextBtn" class="text-button">Continuar <span>→</span></button>
+      </div>
+      <p class="story-footer">Una sorpresa hecha con mucho cariño <span>✦</span></p>
+    </section>
 
-			<h1>
-				Creado especialmente para<br>
-				<span>
-					<script>document.write(config.birthdayPerson)</script>
-				</span>
-			</h1>
+    <section id="voiceSection" class="voice-section" hidden>
+      <div class="voice-card">
+        <div class="eyebrow">UN MENSAJE SOLO PARA TI</div>
+        <div class="voice-icon">♫</div>
+        <h2>También quiero<br><span>hablarte</span></h2>
+        <p class="voice-description">Hay palabras que se sienten más bonitas cuando se escuchan. Graba aquí tu felicitación con tu propia voz y deja que KEYLA la escuche.</p>
+        <div class="record-status" id="recordStatus">Cuando estés listo, toca el botón para comenzar.</div>
+        <div class="record-controls">
+          <button id="recordBtn" class="gold-button record-button"><span class="record-dot"></span> Grabar mi mensaje</button>
+          <button id="stopBtn" class="outline-button" disabled>Detener grabación</button>
+        </div>
+        <audio id="voicePlayback" controls hidden></audio>
+        <a id="downloadVoice" class="download-link" hidden>Descargar mi mensaje de voz</a>
+        <p class="privacy-note">La grabación se queda en este navegador. No se envía a ningún servidor.</p>
+        <button id="replayBtn" class="text-button">Volver a ver la sorpresa ↺</button>
+      </div>
+    </section>
+  </main>
 
-			<p class="subtitle">
-				Preparado con ❤️ por <span>
-					<script>document.write(config.sender)</script>
-				</span>
-			</p>
-
-			<p class="description">
-				Algo especial te espera dentro.
-			</p>
-
-			<button id="startBtn" class="start-btn">
-				Abrir tu sorpresa →
-			</button>
-
-		</div>
-
-	</section>
-
-	<!-- MAIN STORY -->
-	<section id="story" class="story">
-
-		<div id="scene" class="scene"></div>
-
-	</section>
-
-	<!-- MUSIC -->
-	<audio id="music" src="happy-birthday.mp3"></audio>
-
-	<button id="musicBtn" class="music-btn">
-		<i class="fas fa-play"></i>
-	</button>
-
-	<!-- EFFECTS -->
-	<div class="cursor-glow"></div>
-
-	<canvas id="confetti"></canvas>
-
-
+  <audio id="music" src="happy-birthday.mp3" preload="auto" loop></audio>
+  <button id="musicBtn" class="music-btn" aria-label="Reproducir o pausar música" title="Música">♫</button>
+  <canvas id="effects" aria-hidden="true"></canvas>
 </body>
-
 </html>

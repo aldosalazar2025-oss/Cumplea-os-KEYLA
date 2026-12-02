@@ -1,274 +1,241 @@
+// Personalización principal
 const config = {
-	birthdayPerson: "KEYLA",
-	sender: "TU HERMANO"
+  birthdayPerson: "KEYLA",
+  sender: "TU HERMANO"
 };
 
-window.onload = () => {
-
-	const intro = document.getElementById("intro");
-	const startBtn = document.getElementById("startBtn");
-
-	const scene = document.getElementById("scene");
-
-	const music = document.getElementById("music");
-	const musicBtn = document.getElementById("musicBtn");
-
-	const glow = document.querySelector(".cursor-glow");
-
-	const canvas = document.getElementById("confetti");
-	const ctx = canvas.getContext("2d");
-
-	canvas.width = window.innerWidth;
-	canvas.height = window.innerHeight;
-
-	let started = false;
-	let currentScene = 0;
-
-	const scenes = [
-
-		`Hola, ${config.birthdayPerson}...`,
-
-		"Hoy es un día muy especial, porque celebramos tu vida.",
-
-		"Quiero que sepas lo agradecido que estoy por tenerte como hermana.",
-
-		"Gracias por tus consejos, por tu cariño y por estar ahí cuando te necesito.",
-
-		"Aunque a veces no te lo diga, te admiro mucho.",
-
-		"Siempre has sido un ejemplo para mí, y me siento orgulloso de ser tu hermano.",
-
-		"Espero que nunca te falten motivos para sonreír.",
-
-		"Que cada sueño que guardas en tu corazón se vaya haciendo realidad.",
-
-		"Que la vida te regale salud, tranquilidad, amor y muchísimas alegrías.",
-
-		"Y recuerda que, pase lo que pase, siempre podrás contar conmigo.",
-
-		"Tal vez no seamos perfectos, pero tenerte como hermana mayor es un regalo.",
-
-		"Gracias por cada momento, cada enseñanza y cada recuerdo que compartimos.",
-
-		"Te quiero mucho, hermanita. ¡Nunca dejes de brillar!",
-
-		"3...",
-
-		"2...",
-
-		"1...",
-
-		`🎂 ¡FELIZ CUMPLEAÑOS, ${config.birthdayPerson}! 🎂`,
-
-		"Que este nuevo año de vida esté lleno de bendiciones, metas cumplidas y momentos inolvidables.",
-
-		`Con mucho cariño, tu hermano ❤️ ${config.sender}`
-	];
-
-	startBtn.addEventListener("click", () => {
-
-		if (started) return;
-
-		started = true;
-
-		intro.classList.add("hide");
-
-		music.play().catch(() => { });
-
-		hearts();
-		setTimeout(() => {
-
-			nextScene();
-
-			setInterval(nextScene, 3500);
-
-		}, 800);
-	});
-
-	function nextScene() {
-
-		if (currentScene >= scenes.length) return;
-
-		scene.classList.remove("show");
-
-		setTimeout(() => {
-
-			scene.innerHTML = `<h1>${scenes[currentScene]}</h1>`;
-
-			scene.classList.add("show");
-
-			currentScene++;
-
-			if (currentScene === 10) {
-				balloons();
-			}
-
-			if (currentScene === 17) {
-				confetti();
-			}
-
-			if (currentScene === scenes.length && !music.paused) {
-
-				let volume = music.volume;
-
-				const fade = setInterval(() => {
-
-					if (volume > 0.05) {
-
-						volume -= 0.05;
-						music.volume = volume;
-
-					} else {
-
-						clearInterval(fade);
-
-						music.pause();
-						music.currentTime = 0;
-						music.volume = 1;
-
-					}
-
-				}, 200);
-			}
-
-		}, 300);
-	}
-
-	musicBtn.addEventListener("click", () => {
-
-		if (music.paused) {
-
-			music.play();
-
-		} else {
-
-			music.pause();
-		}
-	});
-
-	music.addEventListener("play", () => {
-
-		musicBtn.innerHTML =
-			'<i class="fas fa-pause"></i>';
-
-		musicBtn.classList.add("playing");
-	});
-
-	music.addEventListener("pause", () => {
-
-		musicBtn.innerHTML =
-			'<i class="fas fa-play"></i>';
-
-		musicBtn.classList.remove("playing");
-	});
-
-	document.addEventListener("mousemove", e => {
-
-		glow.style.left = e.clientX + "px";
-		glow.style.top = e.clientY + "px";
-	});
-
-	function hearts() {
-
-		setInterval(() => {
-
-			const heart = document.createElement("div");
-
-			heart.className = "heart";
-
-			heart.innerHTML = "❤️";
-
-			heart.style.left =
-				Math.random() * 100 + "vw";
-
-			document.body.appendChild(heart);
-
-			setTimeout(() => {
-
-				heart.remove();
-
-			}, 5000);
-
-		}, 400);
-	}
-
-	function balloons() {
-
-		for (let i = 0; i < 12; i++) {
-
-			const balloon =
-				document.createElement("div");
-
-			balloon.className = "balloon";
-
-			balloon.style.left =
-				Math.random() * 100 + "vw";
-
-			balloon.style.background =
-				`hsl(${Math.random() * 360},70%,70%)`;
-
-			document.body.appendChild(balloon);
-		}
-	}
-
-	let particles = [];
-
-	function confetti() {
-
-		for (let i = 0; i < 200; i++) {
-
-			particles.push({
-
-				x: Math.random() * canvas.width,
-
-				y: Math.random() * canvas.height,
-
-				dy: Math.random() * 4 + 2,
-
-				color:
-					`hsl(${Math.random() * 360},100%,60%)`
-			});
-		}
-
-		animateConfetti();
-	}
-
-	function animateConfetti() {
-
-		ctx.clearRect(
-			0,
-			0,
-			canvas.width,
-			canvas.height
-		);
-
-		particles.forEach(p => {
-
-			ctx.fillStyle = p.color;
-
-			ctx.fillRect(
-				p.x,
-				p.y,
-				6,
-				6
-			);
-
-			p.y += p.dy;
-
-			if (p.y > canvas.height) {
-
-				p.y = 0;
-			}
-		});
-
-		requestAnimationFrame(
-			animateConfetti
-		);
-	}
-
-	window.addEventListener("resize", () => {
-
-		canvas.width = window.innerWidth;
-		canvas.height = window.innerHeight;
-	});
-};
+window.addEventListener("DOMContentLoaded", () => {
+  const intro = document.getElementById("intro");
+  const startBtn = document.getElementById("startBtn");
+  const story = document.getElementById("story");
+  const scene = document.getElementById("scene");
+  const chapterLabel = document.getElementById("chapterLabel");
+  const progressBar = document.getElementById("progressBar");
+  const nextBtn = document.getElementById("nextBtn");
+  const voiceSection = document.getElementById("voiceSection");
+  const music = document.getElementById("music");
+  const musicBtn = document.getElementById("musicBtn");
+  const canvas = document.getElementById("effects");
+  const ctx = canvas.getContext("2d");
+
+  const recordBtn = document.getElementById("recordBtn");
+  const stopBtn = document.getElementById("stopBtn");
+  const recordStatus = document.getElementById("recordStatus");
+  const voicePlayback = document.getElementById("voicePlayback");
+  const downloadVoice = document.getElementById("downloadVoice");
+  const replayBtn = document.getElementById("replayBtn");
+
+  const chapters = [
+    { label: "UNAS PALABRAS PARA TI", text: `Hola, ${config.birthdayPerson}...`, sub: "Hoy quiero dedicarte unos minutos." },
+    { label: "MI HERMANA MAYOR", text: "Hoy no es un día cualquiera.", sub: "Hoy celebramos tu vida y la alegría de tenerte en mi camino." },
+    { label: "GRACIAS", text: "Gracias por ser mi hermana mayor.", sub: "Por tus consejos, tu paciencia y por cada vez que, de una u otra manera, me has enseñado algo." },
+    { label: "LO QUE SIGNIFICAS", text: "Te admiro más de lo que imaginas.", sub: "Aunque a veces no encuentre las palabras para decírtelo, valoro muchísimo la persona que eres." },
+    { label: "NUESTRO LAZO", text: "La vida nos ha regalado muchos momentos.", sub: "Y espero que todavía nos queden muchísimas historias, risas y recuerdos por compartir." },
+    { label: "MIS DESEOS PARA TI", text: "Que nunca te falten razones para sonreír.", sub: "Que tengas salud, tranquilidad, amor y fuerza para alcanzar cada uno de tus sueños." },
+    { label: "SIEMPRE CONTARÁS CONMIGO", text: "Pase lo que pase, aquí tienes a tu hermano.", sub: "Para apoyarte, escucharte y celebrar contigo cada paso que des." },
+    { label: "UN DESEO DE CORAZÓN", text: "Te mereces cosas maravillosas, KEYLA.", sub: "Que este nuevo año de vida te sorprenda con momentos tan bonitos como los que tú mereces." },
+    { label: "¡FELIZ CUMPLEAÑOS!", text: `¡Feliz cumpleaños, ${config.birthdayPerson}!`, sub: "Que todos tus días tengan motivos para brillar. Nunca olvides lo mucho que te quiero." },
+    { label: "CON TODO MI CARIÑO", text: "Gracias por ser parte de mi vida.", sub: `Con muchísimo cariño, ${config.sender} ❤️` }
+  ];
+
+  let current = 0;
+  let started = false;
+  let fireworks = [];
+  let confetti = [];
+  let animationFrame;
+  let recorder;
+  let recordedChunks = [];
+  let voiceUrl = null;
+
+  function resizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(window.innerWidth * dpr);
+    canvas.height = Math.floor(window.innerHeight * dpr);
+    canvas.style.width = `${window.innerWidth}px`;
+    canvas.style.height = `${window.innerHeight}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resizeCanvas();
+  window.addEventListener("resize", resizeCanvas);
+
+  function showScene(index) {
+    const item = chapters[index];
+    chapterLabel.textContent = item.label;
+    scene.classList.remove("visible");
+    window.setTimeout(() => {
+      scene.innerHTML = `<h2>${item.text}</h2><p>${item.sub}</p>`;
+      scene.classList.add("visible");
+    }, 220);
+    progressBar.style.width = `${((index + 1) / chapters.length) * 100}%`;
+    nextBtn.innerHTML = index === chapters.length - 1 ? "Grabar un mensaje para KEYLA <span>→</span>" : "Continuar <span>→</span>";
+    if (index === chapters.length - 1) launchGrandFinale();
+  }
+
+  function advance() {
+    if (current < chapters.length - 1) {
+      current++;
+      showScene(current);
+    } else {
+      story.classList.add("fade-out");
+      window.setTimeout(() => {
+        story.hidden = true;
+        voiceSection.hidden = false;
+        voiceSection.classList.add("visible");
+        launchGrandFinale();
+      }, 650);
+    }
+  }
+
+  startBtn.addEventListener("click", () => {
+    if (started) return;
+    started = true;
+    intro.classList.add("hide");
+    story.classList.add("active");
+    music.volume = 0.55;
+    music.play().catch(() => {
+      musicBtn.classList.add("needs-click");
+      musicBtn.setAttribute("aria-label", "Toca para iniciar la música");
+    });
+    showScene(current);
+    launchGrandFinale();
+  });
+  nextBtn.addEventListener("click", advance);
+
+  musicBtn.addEventListener("click", () => {
+    if (music.paused) music.play().catch(() => {});
+    else music.pause();
+  });
+  music.addEventListener("play", () => {
+    musicBtn.classList.add("playing");
+    musicBtn.textContent = "Ⅱ";
+  });
+  music.addEventListener("pause", () => {
+    musicBtn.classList.remove("playing");
+    musicBtn.textContent = "♫";
+  });
+
+  // Grabación de voz: requiere permiso del micrófono y un navegador compatible.
+  recordBtn.addEventListener("click", async () => {
+    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+      recordStatus.textContent = "Tu navegador no permite grabar desde esta página. Prueba con una versión reciente de Chrome o Edge.";
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      recordedChunks = [];
+      const mimeType = MediaRecorder.isTypeSupported("audio/webm;codecs=opus") ? "audio/webm;codecs=opus" : "";
+      recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
+      recorder.addEventListener("dataavailable", event => {
+        if (event.data.size > 0) recordedChunks.push(event.data);
+      });
+      recorder.addEventListener("stop", () => {
+        const blob = new Blob(recordedChunks, { type: recorder.mimeType || "audio/webm" });
+        if (voiceUrl) URL.revokeObjectURL(voiceUrl);
+        voiceUrl = URL.createObjectURL(blob);
+        voicePlayback.src = voiceUrl;
+        voicePlayback.hidden = false;
+        downloadVoice.href = voiceUrl;
+        downloadVoice.download = "mensaje-para-keyla.webm";
+        downloadVoice.hidden = false;
+        recordStatus.textContent = "¡Tu mensaje está listo! Puedes escucharlo o descargarlo.";
+        stream.getTracks().forEach(track => track.stop());
+        recordBtn.disabled = false;
+        stopBtn.disabled = true;
+        recordBtn.innerHTML = '<span class="record-dot"></span> Grabar de nuevo';
+      });
+      recorder.start();
+      recordStatus.textContent = "Grabando... habla desde el corazón. ❤️";
+      recordBtn.disabled = true;
+      stopBtn.disabled = false;
+    } catch (error) {
+      recordStatus.textContent = error.name === "NotAllowedError"
+        ? "No se concedió permiso para usar el micrófono. Permite el acceso en tu navegador e inténtalo de nuevo."
+        : "No se pudo iniciar la grabación. Comprueba que tengas un micrófono conectado.";
+    }
+  });
+  stopBtn.addEventListener("click", () => {
+    if (recorder && recorder.state !== "inactive") recorder.stop();
+  });
+  replayBtn.addEventListener("click", () => {
+    voiceSection.hidden = true;
+    voiceSection.classList.remove("visible");
+    story.hidden = false;
+    story.classList.remove("fade-out");
+    current = 0;
+    showScene(current);
+  });
+
+  function launchGrandFinale() {
+    for (let i = 0; i < 5; i++) {
+      window.setTimeout(() => createFirework(
+        window.innerWidth * (0.15 + Math.random() * 0.7),
+        window.innerHeight * (0.12 + Math.random() * 0.48)
+      ), i * 420);
+    }
+    for (let i = 0; i < 100; i++) {
+      confetti.push({
+        x: Math.random() * window.innerWidth,
+        y: -Math.random() * window.innerHeight,
+        vx: (Math.random() - 0.5) * 1.8,
+        vy: 1.5 + Math.random() * 2.5,
+        size: 2 + Math.random() * 3,
+        life: 220 + Math.random() * 120
+      });
+    }
+  }
+
+  function createFirework(x, y) {
+    const colors = ["#f8d477", "#fff0bd", "#d7a84b", "#ffffff", "#b98b36"];
+    const count = 65;
+    for (let i = 0; i < count; i++) {
+      const angle = Math.PI * 2 * i / count;
+      const speed = 1.2 + Math.random() * 3.6;
+      fireworks.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        alpha: 1,
+        decay: 0.008 + Math.random() * 0.012,
+        size: 1 + Math.random() * 2.1,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      });
+    }
+  }
+
+  function animateEffects() {
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    fireworks = fireworks.filter(p => p.alpha > 0.02);
+    fireworks.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      p.vx *= 0.985; p.vy = p.vy * 0.985 + 0.018;
+      p.alpha -= p.decay;
+      ctx.globalAlpha = Math.max(0, p.alpha);
+      ctx.fillStyle = p.color;
+      ctx.shadowBlur = 12;
+      ctx.shadowColor = p.color;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+    confetti = confetti.filter(p => p.life > 0 && p.y < window.innerHeight + 20);
+    confetti.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.life--;
+      ctx.globalAlpha = Math.min(1, p.life / 50);
+      ctx.fillStyle = "#d9b35e";
+      ctx.fillRect(p.x, p.y, p.size, p.size * 1.8);
+    });
+    ctx.globalAlpha = 1;
+    animationFrame = requestAnimationFrame(animateEffects);
+  }
+  animateEffects();
+
+  // Destellos dorados discretos en el fondo.
+  const stars = document.querySelector(".stars");
+  for (let i = 0; i < 55; i++) {
+    const star = document.createElement("i");
+    star.style.left = `${Math.random() * 100}%`;
+    star.style.top = `${Math.random() * 100}%`;
+    star.style.animationDelay = `${Math.random() * 5}s`;
+    star.style.animationDuration = `${3 + Math.random() * 4}s`;
+    stars.appendChild(star);
+  }
+});
