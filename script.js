@@ -1,6 +1,6 @@
 const config = {
-	birthdayPerson: "NOMBRE",
-	sender: "TU NOMBRE"
+	birthdayPerson: "KEYLA",
+	sender: "TU HERMANO"
 };
 
 window.onload = () => {
@@ -28,29 +28,29 @@ window.onload = () => {
 
 		`Hola, ${config.birthdayPerson}...`,
 
-		"Haz una pausa por un momento...",
+		"Hoy es un día muy especial, porque celebramos tu vida.",
 
-		"Hoy no es un día cualquiera.",
+		"Quiero que sepas lo agradecido que estoy por tenerte como hermana.",
 
-		"Hoy celebramos el camino que has recorrido.",
+		"Gracias por tus consejos, por tu cariño y por estar ahí cuando te necesito.",
 
-		"Cada sonrisa.",
+		"Aunque a veces no te lo diga, te admiro mucho.",
 
-		"Cada recuerdo.",
+		"Siempre has sido un ejemplo para mí, y me siento orgulloso de ser tu hermano.",
 
-		"Cada pequeño logro.",
+		"Espero que nunca te falten motivos para sonreír.",
 
-		"Un año más de vida.",
+		"Que cada sueño que guardas en tu corazón se vaya haciendo realidad.",
 
-		"Un año más de fortaleza.",
+		"Que la vida te regale salud, tranquilidad, amor y muchísimas alegrías.",
 
-		"Gracias por ser como eres.",
+		"Y recuerda que, pase lo que pase, siempre podrás contar conmigo.",
 
-		"Nunca dejes de soñar.",
+		"Tal vez no seamos perfectos, pero tenerte como hermana mayor es un regalo.",
 
-		"Sigue creciendo.",
+		"Gracias por cada momento, cada enseñanza y cada recuerdo que compartimos.",
 
-		"Sigue brillando.",
+		"Te quiero mucho, hermanita. ¡Nunca dejes de brillar!",
 
 		"3...",
 
@@ -60,9 +60,9 @@ window.onload = () => {
 
 		`🎂 ¡FELIZ CUMPLEAÑOS, ${config.birthdayPerson}! 🎂`,
 
-		"Que este año te traiga felicidad, éxitos y recuerdos inolvidables.",
+		"Que este nuevo año de vida esté lleno de bendiciones, metas cumplidas y momentos inolvidables.",
 
-		`Con cariño ❤️ ${config.sender}`
+		`Con mucho cariño, tu hermano ❤️ ${config.sender}`
 	];
 
 	startBtn.addEventListener("click", () => {
