@@ -34,11 +34,11 @@ window.addEventListener("DOMContentLoaded", () => {
     { label: "MIS DESEOS PARA TI", text: "Que nunca te falten razones para sonreír.", sub: "Que tengas salud, tranquilidad, amor y fuerza para alcanzar cada uno de tus sueños." },
     { label: "SIEMPRE CONTARÁS CONMIGO", text: "Pase lo que pase, aquí tienes a tu hermano.", sub: "Para apoyarte, escucharte y celebrar contigo cada paso que des." },
     { label: "UN DESEO DE CORAZÓN", text: "Te mereces cosas maravillosas, KEYLA.", sub: "Que este nuevo año de vida te sorprenda con momentos tan bonitos como los que tú mereces." },
-    { label: "¡FELIZ CUMPLEAÑOS!", text: `¡Feliz cumpleaños, ${config.birthdayPerson}!`, sub: "Que todos tus días tengan motivos para brillar. Nunca olvides lo mucho que te quiero." },
-    { label: "CON TODO MI CARIÑO", text: "Gracias por ser parte de mi vida.", sub: `Con muchísimo cariño, ${config.sender} ❤️` }
+    { label: "UN ÚLTIMO DESEO", text: "¡Llegó el momento de celebrar!", sub: "Un deseo especial te espera." }
   ];
 
   let current = 0;
+  let birthdayScreenShown = false;
   let started = false;
   let fireworks = [];
   let confetti = [];
@@ -63,27 +63,112 @@ window.addEventListener("DOMContentLoaded", () => {
     chapterLabel.textContent = item.label;
     scene.classList.remove("visible");
     window.setTimeout(() => {
-      scene.innerHTML = `<h2>${item.text}</h2><p>${item.sub}</p>`;
+      if (index === chapters.length - 1) showCandleChallenge();
+      else scene.innerHTML = `<h2>${item.text}</h2><p>${item.sub}</p>`;
       scene.classList.add("visible");
     }, 220);
     progressBar.style.width = `${((index + 1) / chapters.length) * 100}%`;
-    nextBtn.innerHTML = index === chapters.length - 1 ? "Grabar un mensaje para KEYLA <span>→</span>" : "Continuar <span>→</span>";
+    nextBtn.innerHTML = index === chapters.length - 1 ? "Continuar <span>→</span>" : "Continuar <span>→</span>";
+    nextBtn.disabled = index === chapters.length - 1;
+    nextBtn.classList.toggle("continue-button", true);
+
     if (index === chapters.length - 1) launchGrandFinale();
+  }
+
+
+  function showCandleChallenge() {
+    scene.innerHTML = `
+      <div class="candle-challenge">
+        <h2>¡APAGA LAS VELAS RÁPIDO!</h2>
+        <p class="candle-instruction">Si no lo haces rápido, ¡se volverán a encender!</p>
+        <div class="birthday-cake" role="group" aria-label="Torta de cumpleaños con tres velas">
+          <div class="candles">
+            <button class="candle" type="button" aria-label="Apagar vela 1"><span class="flame"></span><span class="wick"></span><span class="candle-stick"></span></button>
+            <button class="candle" type="button" aria-label="Apagar vela 2"><span class="flame"></span><span class="wick"></span><span class="candle-stick"></span></button>
+            <button class="candle" type="button" aria-label="Apagar vela 3"><span class="flame"></span><span class="wick"></span><span class="candle-stick"></span></button>
+          </div>
+          <div class="cake-top"></div>
+          <div class="cake-body"><span class="icing-drip drip-one"></span><span class="icing-drip drip-two"></span><span class="icing-drip drip-three"></span></div>
+          <div class="cake-plate"></div>
+        </div>
+        <p class="candle-feedback" id="candleFeedback" aria-live="polite">Toca las 3 llamitas lo más rápido que puedas.</p>
+      </div>`;
+    const candles = [...scene.querySelectorAll(".candle")];
+    const feedback = scene.querySelector("#candleFeedback");
+    let firstBlowAt = null;
+    let relightTimer = null;
+    let completed = false;
+
+    function relight() {
+      candles.forEach(candle => {
+        candle.classList.remove("is-out");
+        candle.disabled = false;
+      });
+      firstBlowAt = null;
+      feedback.textContent = "¡Se encendieron otra vez! Inténtalo más rápido.";
+      relightTimer = null;
+    }
+
+    candles.forEach(candle => {
+      candle.addEventListener("click", () => {
+        if (completed || candle.classList.contains("is-out")) return;
+        if (firstBlowAt === null) {
+          firstBlowAt = Date.now();
+          relightTimer = window.setTimeout(relight, 3000);
+          feedback.textContent = "¡Eso es! ¡Apaga las que faltan!";
+        }
+        candle.classList.add("is-out");
+        candle.disabled = true;
+        const extinguished = candles.filter(item => item.classList.contains("is-out")).length;
+        if (extinguished === 3 && Date.now() - firstBlowAt <= 3000) {
+          completed = true;
+          window.clearTimeout(relightTimer);
+          feedback.textContent = "¡LO LOGRASTE, KEYLA! ✨ ¡Pide un deseo!";
+          nextBtn.disabled = false;
+          nextBtn.innerHTML = "Continuar <span>→</span>";
+          nextBtn.classList.add("candle-continue-ready");
+          createFirework(window.innerWidth * 0.5, window.innerHeight * 0.32);
+          createFirework(window.innerWidth * 0.35, window.innerHeight * 0.28);
+          createFirework(window.innerWidth * 0.65, window.innerHeight * 0.28);
+        }
+      });
+    });
   }
 
   function advance() {
     if (current < chapters.length - 1) {
       current++;
       showScene(current);
-    } else {
-      story.classList.add("fade-out");
-      window.setTimeout(() => {
-        story.hidden = true;
-        voiceSection.hidden = false;
-        voiceSection.classList.add("visible");
-        launchGrandFinale();
-      }, 650);
+      return;
     }
+
+    // Después de apagar las tres velas, mostrar la felicitación final.
+    if (!birthdayScreenShown) {
+      birthdayScreenShown = true;
+      chapterLabel.textContent = "¡FELIZ CUMPLEAÑOS!";
+      scene.classList.remove("visible");
+      window.setTimeout(() => {
+        scene.innerHTML = `
+          <h2>¡Feliz cumpleaños, ${config.birthdayPerson}!</h2>
+          <p>Que todos tus días tengan motivos para<br class="desktop-break"> brillar. Nunca olvides lo mucho que te quiero.</p>`;
+        scene.classList.add("visible");
+      }, 220);
+      progressBar.style.width = "100%";
+      nextBtn.disabled = false;
+      nextBtn.innerHTML = "Continuar <span>→</span>";
+      nextBtn.classList.add("candle-continue-ready");
+      launchGrandFinale();
+      return;
+    }
+
+    // Solo después de la felicitación se abre la nota de voz.
+    story.classList.add("fade-out");
+    window.setTimeout(() => {
+      story.hidden = true;
+      voiceSection.hidden = false;
+      voiceSection.classList.add("visible");
+      launchGrandFinale();
+    }, 650);
   }
 
   startBtn.addEventListener("click", () => {
@@ -162,6 +247,9 @@ window.addEventListener("DOMContentLoaded", () => {
     story.hidden = false;
     story.classList.remove("fade-out");
     current = 0;
+    birthdayScreenShown = false;
+    nextBtn.disabled = false;
+    nextBtn.classList.remove("candle-continue-ready");
     showScene(current);
   });
 
