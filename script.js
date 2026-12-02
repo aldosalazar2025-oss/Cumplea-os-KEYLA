@@ -80,7 +80,7 @@ window.addEventListener("DOMContentLoaded", () => {
     scene.innerHTML = `
       <div class="candle-challenge">
         <h2>¡APAGA LAS VELAS RÁPIDO!</h2>
-        <p class="candle-instruction">Si no lo haces rápido, ¡se volverán a encender!</p>
+        <p class="candle-instruction">¡Toca las llamas de las 3 velas en menos de 3 segundos!</p>
         <div class="birthday-cake" role="group" aria-label="Torta de cumpleaños con tres velas">
           <div class="candles">
             <button class="candle" type="button" aria-label="Apagar vela 1"><span class="flame"></span><span class="wick"></span><span class="candle-stick"></span></button>
@@ -88,10 +88,13 @@ window.addEventListener("DOMContentLoaded", () => {
             <button class="candle" type="button" aria-label="Apagar vela 3"><span class="flame"></span><span class="wick"></span><span class="candle-stick"></span></button>
           </div>
           <div class="cake-top"></div>
-          <div class="cake-body"><span class="icing-drip drip-one"></span><span class="icing-drip drip-two"></span><span class="icing-drip drip-three"></span></div>
+          <div class="cake-tier cake-tier-top"></div>
+          <div class="cake-tier cake-tier-middle"></div>
+          <div class="cake-tier cake-tier-bottom"></div>
           <div class="cake-plate"></div>
+          <div class="pointing-finger" aria-hidden="true">👇</div>
         </div>
-        <p class="candle-feedback" id="candleFeedback" aria-live="polite">Toca las 3 llamitas lo más rápido que puedas.</p>
+        <p class="candle-feedback" id="candleFeedback" aria-live="polite">Toca cada llama para apagarla. ¡Rápido!</p>
       </div>`;
     const candles = [...scene.querySelectorAll(".candle")];
     const feedback = scene.querySelector("#candleFeedback");
@@ -124,12 +127,12 @@ window.addEventListener("DOMContentLoaded", () => {
           completed = true;
           window.clearTimeout(relightTimer);
           feedback.textContent = "¡LO LOGRASTE, KEYLA! ✨ ¡Pide un deseo!";
-          nextBtn.disabled = false;
-          nextBtn.innerHTML = "Continuar <span>→</span>";
-          nextBtn.classList.add("candle-continue-ready");
+          candles.forEach(item => item.disabled = true);
           createFirework(window.innerWidth * 0.5, window.innerHeight * 0.32);
           createFirework(window.innerWidth * 0.35, window.innerHeight * 0.28);
           createFirework(window.innerWidth * 0.65, window.innerHeight * 0.28);
+          // Al apagar las tres velas, pasar automáticamente a la felicitación.
+          window.setTimeout(() => advance(), 1100);
         }
       });
     });

@@ -273,3 +273,92 @@ button:disabled { opacity:.4; cursor:not-allowed; }
   .cake-plate { width: 300px; }
   .continue-button { min-width: 175px; }
 }
+
+
+/* Torta de cumpleaños de tres pisos */
+.birthday-cake {
+  height: 300px;
+  margin-top: 20px;
+}
+.cake-top {
+  bottom: 197px;
+  width: 132px;
+  height: 26px;
+  z-index: 3;
+}
+.cake-tier {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 2px solid #d7a85b;
+  background: linear-gradient(100deg,#6b321d,#a85e32 30%,#824326 68%,#4c261b);
+  box-shadow: inset 0 9px 13px rgba(255,220,158,.14), inset 0 -9px 15px rgba(35,12,6,.3);
+}
+.cake-tier::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: -2px;
+  right: -2px;
+  height: 17px;
+  border-radius: 50%;
+  background: linear-gradient(180deg,#fff5dd,#e6c27d);
+  border: 2px solid #f4d99b;
+}
+.cake-tier-top {
+  bottom: 150px;
+  width: 132px;
+  height: 52px;
+  border-radius: 9px 9px 13px 13px;
+  z-index: 2;
+}
+.cake-tier-middle {
+  bottom: 82px;
+  width: 208px;
+  height: 72px;
+  border-radius: 12px 12px 16px 16px;
+  z-index: 1;
+}
+.cake-tier-bottom {
+  bottom: 16px;
+  width: 286px;
+  height: 70px;
+  border-radius: 13px 13px 18px 18px;
+  z-index: 0;
+}
+.cake-plate { bottom: 5px; width: 330px; }
+.candles {
+  top: -2px;
+  height: 105px;
+  z-index: 5;
+  width: 160px;
+}
+.candle-stick { height: 58px; }
+.wick { bottom: 56px; }
+.flame { bottom: 65px; }
+.pointing-finger {
+  position: absolute;
+  z-index: 8;
+  top: 82px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 34px;
+  line-height: 1;
+  filter: drop-shadow(0 3px 8px rgba(255,205,105,.45));
+  animation: fingerCue .75s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes fingerCue {
+  from { transform: translate(-50%, -2px) scale(1); opacity: .78; }
+  to { transform: translate(-50%, 9px) scale(1.14); opacity: 1; }
+}
+@media(max-width:600px) {
+  .birthday-cake {
+    transform: scale(.82);
+    transform-origin: top center;
+    margin-bottom: -48px;
+  }
+  .cake-tier-bottom { width: 260px; }
+  .cake-tier-middle { width: 190px; }
+  .cake-plate { width: 300px; }
+}
