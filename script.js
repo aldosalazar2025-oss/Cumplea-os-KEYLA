@@ -12,18 +12,10 @@ window.addEventListener("DOMContentLoaded", () => {
   const chapterLabel = document.getElementById("chapterLabel");
   const progressBar = document.getElementById("progressBar");
   const nextBtn = document.getElementById("nextBtn");
-  const voiceSection = document.getElementById("voiceSection");
   const music = document.getElementById("music");
   const musicBtn = document.getElementById("musicBtn");
   const canvas = document.getElementById("effects");
   const ctx = canvas.getContext("2d");
-
-  const recordBtn = document.getElementById("recordBtn");
-  const stopBtn = document.getElementById("stopBtn");
-  const recordStatus = document.getElementById("recordStatus");
-  const voicePlayback = document.getElementById("voicePlayback");
-  const downloadVoice = document.getElementById("downloadVoice");
-  const replayBtn = document.getElementById("replayBtn");
 
   const chapters = [
     { label: "UNAS PALABRAS PARA TI", text: `Hola, ${config.birthdayPerson}...`, sub: "Hoy quiero dedicarte unos minutos." },
@@ -43,9 +35,6 @@ window.addEventListener("DOMContentLoaded", () => {
   let fireworks = [];
   let confetti = [];
   let animationFrame;
-  let recorder;
-  let recordedChunks = [];
-  let voiceUrl = null;
 
   function resizeCanvas() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -92,7 +81,7 @@ window.addEventListener("DOMContentLoaded", () => {
           <div class="cake-tier cake-tier-middle"></div>
           <div class="cake-tier cake-tier-bottom"></div>
           <div class="cake-plate"></div>
-          <div class="pointing-finger" aria-hidden="true">👇</div>
+          <div class="pointing-finger" aria-hidden="true">☝️</div>
         </div>
         <p class="candle-feedback" id="candleFeedback" aria-live="polite">Toca cada llama para apagarla. ¡Rápido!</p>
       </div>`;
@@ -157,21 +146,13 @@ window.addEventListener("DOMContentLoaded", () => {
         scene.classList.add("visible");
       }, 220);
       progressBar.style.width = "100%";
-      nextBtn.disabled = false;
-      nextBtn.innerHTML = "Continuar <span>→</span>";
-      nextBtn.classList.add("candle-continue-ready");
+      nextBtn.hidden = true;
       launchGrandFinale();
       return;
     }
 
-    // Solo después de la felicitación se abre la nota de voz.
-    story.classList.add("fade-out");
-    window.setTimeout(() => {
-      story.hidden = true;
-      voiceSection.hidden = false;
-      voiceSection.classList.add("visible");
-      launchGrandFinale();
-    }, 650);
+    // La felicitación es la pantalla final de la sorpresa.
+    nextBtn.hidden = true;
   }
 
   startBtn.addEventListener("click", () => {
@@ -202,59 +183,6 @@ window.addEventListener("DOMContentLoaded", () => {
     musicBtn.textContent = "♫";
   });
 
-  // Grabación de voz: requiere permiso del micrófono y un navegador compatible.
-  recordBtn.addEventListener("click", async () => {
-    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
-      recordStatus.textContent = "Tu navegador no permite grabar desde esta página. Prueba con una versión reciente de Chrome o Edge.";
-      return;
-    }
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      recordedChunks = [];
-      const mimeType = MediaRecorder.isTypeSupported("audio/webm;codecs=opus") ? "audio/webm;codecs=opus" : "";
-      recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
-      recorder.addEventListener("dataavailable", event => {
-        if (event.data.size > 0) recordedChunks.push(event.data);
-      });
-      recorder.addEventListener("stop", () => {
-        const blob = new Blob(recordedChunks, { type: recorder.mimeType || "audio/webm" });
-        if (voiceUrl) URL.revokeObjectURL(voiceUrl);
-        voiceUrl = URL.createObjectURL(blob);
-        voicePlayback.src = voiceUrl;
-        voicePlayback.hidden = false;
-        downloadVoice.href = voiceUrl;
-        downloadVoice.download = "mensaje-para-keyla.webm";
-        downloadVoice.hidden = false;
-        recordStatus.textContent = "¡Tu mensaje está listo! Puedes escucharlo o descargarlo.";
-        stream.getTracks().forEach(track => track.stop());
-        recordBtn.disabled = false;
-        stopBtn.disabled = true;
-        recordBtn.innerHTML = '<span class="record-dot"></span> Grabar de nuevo';
-      });
-      recorder.start();
-      recordStatus.textContent = "Grabando... habla desde el corazón. ❤️";
-      recordBtn.disabled = true;
-      stopBtn.disabled = false;
-    } catch (error) {
-      recordStatus.textContent = error.name === "NotAllowedError"
-        ? "No se concedió permiso para usar el micrófono. Permite el acceso en tu navegador e inténtalo de nuevo."
-        : "No se pudo iniciar la grabación. Comprueba que tengas un micrófono conectado.";
-    }
-  });
-  stopBtn.addEventListener("click", () => {
-    if (recorder && recorder.state !== "inactive") recorder.stop();
-  });
-  replayBtn.addEventListener("click", () => {
-    voiceSection.hidden = true;
-    voiceSection.classList.remove("visible");
-    story.hidden = false;
-    story.classList.remove("fade-out");
-    current = 0;
-    birthdayScreenShown = false;
-    nextBtn.disabled = false;
-    nextBtn.classList.remove("candle-continue-ready");
-    showScene(current);
-  });
 
   function launchGrandFinale() {
     for (let i = 0; i < 5; i++) {
